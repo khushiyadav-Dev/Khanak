@@ -1,0 +1,11 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./khanak.db
+      - JWT_SECRET=local-dev-secret
+      - CORS_ORIGINS=http://localhost:5173
+    volumes:
+      - ./backend:/app
